@@ -1,0 +1,2642 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>UFC Poster Studio Pro 29.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:ital,wght@0,600;0,800;0,900;1,900&family=Oswald:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      background: #08090c;
+      font-family: 'Montserrat', sans-serif;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    /* TOP BAR */
+    .top-navbar {
+      width: 100%;
+      height: 64px;
+      background: #0d0f14;
+      border-bottom: 1px solid #1c202b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.9);
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Anton', sans-serif;
+      font-size: 24px;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+    }
+    .brand-badge {
+      background: #e11d48;
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 15px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      background: #141720;
+      color: #e4e4e7;
+      border: 1px solid #272c3d;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+    .nav-btn:hover { background: #1c2130; border-color: #38bdf8; color: #fff; }
+    .nav-btn-primary { background: #e11d48; border-color: #e11d48; color: #fff; }
+    .nav-btn-primary:hover { background: #be123c; }
+
+    /* ЕКРАН 1: ГОЛОВНА ВІТРИНА */
+    #homeView {
+      width: 100%;
+      max-width: 1240px;
+      padding: 40px 20px 100px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 45px;
+    }
+
+    .hero-section {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .hero-tag {
+      font-family: 'Oswald', sans-serif;
+      font-size: 12px;
+      letter-spacing: 4px;
+      color: #e11d48;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .hero-title {
+      font-family: 'Anton', sans-serif;
+      font-size: 64px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      line-height: 1;
+      background: linear-gradient(180deg, #ffffff 40%, #7d8494 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-subtitle {
+      font-size: 14px;
+      color: #9499a8;
+      max-width: 600px;
+      line-height: 1.5;
+    }
+
+    .door-cta-btn {
+      background: #e11d48;
+      color: #fff;
+      font-family: 'Oswald', sans-serif;
+      font-size: 19px;
+      letter-spacing: 2px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 16px 42px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(225, 29, 72, 0.4);
+      transition: all 0.2s;
+      margin-top: 10px;
+    }
+    .door-cta-btn:hover {
+      background: #be123c;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 40px rgba(225, 29, 72, 0.6);
+    }
+
+    .catalog-section {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .catalog-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1a1e29;
+      padding-bottom: 12px;
+    }
+    .catalog-title {
+      font-family: 'Anton', sans-serif;
+      font-size: 22px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .templates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      width: 100%;
+    }
+
+    .template-card {
+      background: #10131a;
+      border: 1px solid #1e2330;
+      border-radius: 12px;
+      padding: 22px;
+      cursor: pointer;
+      transition: all 0.25s;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .template-card:hover {
+      border-color: #e11d48;
+      transform: translateY(-4px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.8);
+      background: #141822;
+    }
+    .template-badge {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 4px;
+      width: fit-content;
+    }
+    .tpl-gold .template-badge { background: #d4af37; color: #000; }
+    .tpl-fn .template-badge { background: #e11d48; color: #fff; }
+    .tpl-bmf .template-badge { background: #272a33; color: #fff; border: 1px solid #4a4f5c; }
+    .tpl-custom .template-badge { background: #0284c7; color: #fff; }
+
+    .template-card h3 {
+      font-family: 'Anton', sans-serif;
+      font-size: 20px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .template-card p {
+      font-size: 12px;
+      color: #838996;
+      line-height: 1.4;
+    }
+    .template-card-footer {
+      margin-top: auto;
+      font-size: 11px;
+      font-weight: 700;
+      color: #38bdf8;
+      text-transform: uppercase;
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+      width: 100%;
+    }
+
+    .showcase-card {
+      background: #10131a;
+      border: 1px solid #1e2330;
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: all 0.25s;
+    }
+    .showcase-card:hover { border-color: #38bdf8; background: #141822; }
+
+    .showcase-preview {
+      width: 100%;
+      height: 220px;
+      border-radius: 8px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .showcase-preview-bg { position: absolute; inset: 0; z-index: 1; }
+    .showcase-img {
+      position: relative;
+      z-index: 2;
+      height: 92%;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 20px rgba(0,0,0,0.85));
+    }
+    .showcase-title-txt {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      z-index: 3;
+      font-family: 'Anton', sans-serif;
+      font-size: 32px;
+      line-height: 0.9;
+      text-transform: uppercase;
+    }
+
+    .showcase-details {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .showcase-name { font-size: 13px; font-weight: 800; text-transform: uppercase; color: #fff; }
+    .showcase-event { font-size: 10px; font-weight: 700; color: #71717a; text-transform: uppercase; }
+
+    .showcase-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* ЕКРАН 2: СТУДІЯ */
+    #studioView {
+      display: none;
+      width: 100%;
+      max-width: 1580px;
+      flex-direction: row;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 18px;
+      padding: 16px 14px 120px 14px;
+    }
+
+    .sidebar {
+      background: #0f1218;
+      border: 1px solid #1a1e29;
+      border-radius: 14px;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.85);
+      position: sticky;
+      top: 80px;
+      max-height: calc(96vh - 80px);
+      overflow-y: auto;
+    }
+    .sidebar-left { width: 335px; }
+    .sidebar-right { width: 330px; }
+
+    .sidebar::-webkit-scrollbar { width: 4px; }
+    .sidebar::-webkit-scrollbar-thumb { background: #232733; border-radius: 4px; }
+
+    .sidebar-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border-bottom: 1px solid #171b24;
+      padding-bottom: 12px;
+    }
+    .sidebar-section:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #6c7280;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn {
+      background: #e11d48;
+      color: #fff;
+      border: none;
+      padding: 8px 10px;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: 0.2s;
+      width: 100%;
+      text-align: center;
+    }
+    .btn:hover { background: #be123c; }
+    .btn-green { background: #10b981; }
+    .btn-green:hover { background: #059669; }
+    .btn-secondary { background: #151822; color: #e4e4e7; border: 1px solid #232838; }
+    .btn-secondary:hover { background: #1e2230; }
+    .btn-danger { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .btn-danger:hover { background: #ef4444; color: #fff; }
+    .btn-active { background: #2563eb !important; border-color: #3b82f6 !important; color: #fff; }
+
+    .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+
+    .color-swatches-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+    .swatch-btn {
+      height: 24px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .swatch-btn:hover { transform: scale(1.08); }
+
+    select, input[type="text"] {
+      width: 100%;
+      background: #141720;
+      color: #fff;
+      border: 1px solid #232838;
+      padding: 8px 10px;
+      border-radius: 6px;
+      outline: none;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .search-wrapper { position: relative; width: 100%; }
+    .search-input {
+      width: 100%;
+      background: #141720;
+      color: #fff;
+      border: 1px solid #252b3b;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-input:focus { border-color: #38bdf8; }
+
+    .suggestions-list {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: #10131a;
+      border: 1px solid #232838;
+      border-radius: 8px;
+      margin-top: 5px;
+      max-height: 220px;
+      overflow-y: auto;
+      z-index: 60;
+      display: none;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.9);
+    }
+    .suggestion-item {
+      padding: 8px 10px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #171b24;
+    }
+    .suggestion-item:last-child { border-bottom: none; }
+    .suggestion-item:hover { background: #1a1e29; }
+    .suggestion-name { font-size: 11px; font-weight: 700; color: #fff; }
+    .suggestion-meta { font-size: 10px; font-weight: 600; color: #71717a; text-transform: uppercase; }
+
+    .filter-tabs {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .filter-tabs::-webkit-scrollbar { height: 2px; }
+    .tab-btn {
+      background: #141720;
+      border: 1px solid #232838;
+      color: #9499a8;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 9px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+    .tab-btn.active-tab { background: #e11d48; border-color: #e11d48; color: #fff; }
+
+    .color-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #9499a8;
+      text-transform: uppercase;
+    }
+    .color-row input[type="color"] {
+      -webkit-appearance: none;
+      border: none;
+      width: 30px;
+      height: 22px;
+      border-radius: 4px;
+      cursor: pointer;
+      background: none;
+    }
+
+    .slider-row { display: flex; flex-direction: column; gap: 4px; }
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: #9499a8;
+      text-transform: uppercase;
+    }
+    .target-badge {
+      background: #162030;
+      color: #38bdf8;
+      border: 1px solid #0369a1;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 10px;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background: #1e222e;
+      outline: none;
+      margin: 3px 0;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #e11d48;
+      box-shadow: 0 0 6px rgba(225, 29, 72, 0.7);
+    }
+
+    /* ПОЛОТНО ПОСТЕРА */
+    .workspace {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .poster-board {
+      width: 720px;
+      height: 1020px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.95);
+      user-select: none;
+      transition: width 0.3s, height 0.3s, background 0.3s;
+    }
+
+    .poster-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      display: none;
+    }
+
+    .studio-strobe-layer {
+      position: absolute;
+      width: 620px;
+      height: 620px;
+      border-radius: 50%;
+      top: 180px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.28) 0%, rgba(56, 189, 248, 0.08) 45%, transparent 75%);
+      filter: blur(45px);
+      z-index: 2;
+      pointer-events: none;
+      display: none;
+      mix-blend-mode: screen;
+    }
+
+    .spotlight-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 6;
+      background: radial-gradient(ellipse 550px 700px at 50% 15%, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.04) 50%, transparent 80%);
+      mix-blend-mode: screen;
+      display: none;
+    }
+
+    .texture-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 25;
+      mix-blend-mode: overlay;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .texture-grain {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+    .texture-halftone {
+      background: radial-gradient(circle, #ffffff 15%, transparent 20%);
+      background-size: 6px 6px;
+    }
+    .texture-grunge {
+      background: repeating-linear-gradient(45deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 2px, transparent 2px, transparent 6px);
+    }
+    .texture-concrete {
+      background-image: 
+        radial-gradient(circle at 30% 40%, rgba(255,255,255,0.08) 0%, transparent 25%),
+        radial-gradient(circle at 70% 80%, rgba(255,255,255,0.06) 0%, transparent 30%),
+        repeating-linear-gradient(0deg, rgba(0,0,0,0.15) 0px, rgba(0,0,0,0.15) 1px, transparent 1px, transparent 4px);
+    }
+
+    .empty-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      color: #646977;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .empty-placeholder span { font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+
+    .theme-empty { background: #111215; color: #fff; }
+    .theme-dark { background: #101217 radial-gradient(circle at 50% 35%, #222633 0%, #0a0b0e 80%); color: #ffffff; }
+    .theme-gold-white { background: #ededf0 radial-gradient(circle at 50% 38%, #ffffff 0%, #d4d4db 90%); color: #111; }
+    .theme-crimson { background: #120406 radial-gradient(circle at 50% 35%, #7f1d1d 0%, #150406 80%); color: #ffffff; }
+    .theme-octagon-blue { background: #060c14 radial-gradient(circle at 50% 40%, #183354 0%, #05080e 80%); color: #ffffff; }
+    .theme-split-corner {
+      background: linear-gradient(135deg, #3d0707 0%, #090a0f 50%, #0c2738 100%) !important;
+      color: #ffffff;
+    }
+
+    .drag-element {
+      position: absolute;
+      cursor: grab;
+      z-index: 10;
+      width: fit-content;
+      height: fit-content;
+      display: none;
+      transform-origin: center center;
+      user-select: none;
+    }
+    .drag-element:active { cursor: grabbing; }
+
+    .selected-element {
+      outline: 2px dashed #38bdf8 !important;
+      outline-offset: 3px;
+    }
+
+    /* БЕЙДЖІ ТУРНІРУ ТА РАУНДІВ */
+    .badge-tournament {
+      top: 25px;
+      right: 35px;
+      background: rgba(16, 18, 24, 0.88);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      padding: 5px 14px;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 2px;
+      border-radius: 4px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.7);
+      backdrop-filter: blur(8px);
+      text-transform: uppercase;
+      z-index: 15;
+    }
+
+    .badge-rounds {
+      top: 65px;
+      right: 35px;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #fff;
+      background: rgba(18, 20, 26, 0.75);
+      backdrop-filter: blur(4px);
+      z-index: 15;
+    }
+
+    .badge-ufc-logo {
+      top: 105px;
+      right: 35px;
+      font-family: 'Anton', sans-serif;
+      font-size: 32px;
+      letter-spacing: 2px;
+      color: #e11d48;
+      z-index: 15;
+    }
+
+    .hud-broadcast-bar {
+      top: 25px;
+      left: 45px;
+      z-index: 12;
+      font-family: 'Oswald', sans-serif;
+      font-size: 13px;
+      letter-spacing: 4px;
+      font-weight: 700;
+      color: #71717a;
+      text-transform: uppercase;
+      outline: none;
+      display: none;
+      white-space: nowrap;
+    }
+
+    /* БЛОК ІМЕНІ */
+    .typography-group {
+      top: 60px;
+      left: 55px;
+      z-index: 3;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: flex-start;
+      line-height: 0.86;
+      max-width: 630px;
+    }
+
+    .txt-first-name {
+      font-family: 'Anton', sans-serif;
+      font-size: 165px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      outline: none;
+      display: block !important;
+      white-space: nowrap;
+      transition: color 0.2s, text-shadow 0.2s;
+    }
+
+    .txt-last-name {
+      font-family: 'Anton', sans-serif;
+      font-size: 175px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: -10px;
+      outline: none;
+      display: block !important;
+      white-space: nowrap;
+      transition: color 0.2s, text-shadow 0.2s;
+    }
+
+    .finish-gold-chrome {
+      background: linear-gradient(180deg, #fff7b3 0%, #d4af37 38%, #ffffff 52%, #8c6f14 68%, #eac85a 100%) !important;
+      -webkit-background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
+      filter: drop-shadow(0 4px 15px rgba(212, 175, 55, 0.35));
+    }
+    .finish-silver-steel {
+      background: linear-gradient(180deg, #ffffff 0%, #b8c4cb 38%, #ffffff 52%, #4e5f68 68%, #e2e8ea 100%) !important;
+      -webkit-background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
+      filter: drop-shadow(0 4px 15px rgba(0,0,0,0.6));
+    }
+    .finish-outline {
+      color: transparent !important;
+      -webkit-text-fill-color: transparent !important;
+      -webkit-text-stroke: 2.5px #ffffff !important;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5));
+    }
+
+    .theme-dark .txt-first-name, .theme-dark .txt-last-name { color: #ffffff; }
+    .theme-crimson .txt-first-name, .theme-crimson .txt-last-name { color: #ffffff; }
+    .theme-octagon-blue .txt-first-name, .theme-octagon-blue .txt-last-name { color: #ffffff; }
+    .theme-gold-white .txt-first-name { color: #222; }
+    .theme-gold-white .txt-last-name { color: #cda851; text-shadow: 0 4px 15px rgba(205, 168, 81, 0.2); }
+
+    /* ОНОВЛЕНИЙ РАНГ / ЦИФРА */
+    .rank-badge {
+      top: 65px;
+      left: 20px;
+      min-width: 44px;
+      height: 44px;
+      padding: 0 8px;
+      border: 2px solid #ffffff;
+      background: rgba(15, 16, 20, 0.7);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Oswald', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      z-index: 12;
+      border-radius: 4px;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    /* TALE OF THE TAPE */
+    .hud-tale-of-tape {
+      bottom: 120px;
+      right: 35px;
+      z-index: 12;
+      background: rgba(14, 16, 22, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 6px;
+      padding: 6px 14px;
+      display: none;
+      align-items: center;
+      gap: 16px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #d4d4d8;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+    }
+    .tale-item { display: flex; flex-direction: column; gap: 1px; }
+    .tale-label { font-size: 8.5px; color: #71717a; }
+    .tale-val { color: #fff; font-weight: 800; }
+
+    .fighter-figure {
+      top: 320px;
+      left: 120px;
+      z-index: 5;
+      line-height: 0;
+      position: absolute;
+    }
+
+    .fighter-aura {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(225, 29, 72, 0.45) 0%, transparent 70%);
+      top: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      filter: blur(35px);
+      z-index: -1;
+      pointer-events: none;
+      display: none;
+    }
+
+    .fighter-figure img {
+      height: 700px;
+      width: auto;
+      display: block;
+      pointer-events: none;
+      filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.85)) contrast(1.1) brightness(1.0);
+      transition: filter 0.2s;
+    }
+
+    .fighter-figure img.noir-active {
+      filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.95)) grayscale(100%) contrast(1.35) brightness(0.95) !important;
+    }
+
+    .hud-stats {
+      bottom: 45px;
+      left: 45px;
+      z-index: 12;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .hud-division-row { display: flex; align-items: center; gap: 8px; }
+    .flag-icon { width: 22px; height: 15px; border-radius: 2px; box-shadow: 0 1px 3px rgba(0,0,0,0.5); object-fit: cover; }
+    .hud-division { font-family: 'Montserrat', sans-serif; font-style: italic; font-weight: 900; font-size: 19px; letter-spacing: 2px; text-transform: uppercase; outline: none; }
+    .hud-record { font-family: 'Oswald', sans-serif; font-size: 30px; font-weight: 700; letter-spacing: 4px; outline: none; }
+    .hud-sub-stats { font-family: 'Oswald', sans-serif; font-size: 11px; letter-spacing: 2px; font-weight: 700; color: #a1a1aa; text-transform: uppercase; outline: none; }
+
+    .nickname-tag {
+      top: 370px;
+      left: 55px;
+      z-index: 12;
+      outline: none;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+    .nick-style-gold-box {
+      background: #c5a059;
+      color: #0d0e12;
+      padding: 6px 16px;
+      font-size: 22px;
+      letter-spacing: 3px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      border: none;
+    }
+    .nick-style-dark-hud {
+      background: rgba(20, 22, 28, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      padding: 6px 14px;
+      font-size: 20px;
+      letter-spacing: 3px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+    }
+    .nick-style-line {
+      background: transparent;
+      color: #ffffff;
+      border: none;
+      border-left: 3.5px solid #e11d48;
+      padding-left: 10px;
+      font-size: 24px;
+      letter-spacing: 3px;
+      text-shadow: 0 3px 15px rgba(0,0,0,0.9);
+    }
+    .nick-style-minimal {
+      background: transparent;
+      color: #cda851;
+      border: none;
+      padding: 0;
+      font-size: 22px;
+      letter-spacing: 4px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.7);
+    }
+
+    .visual-gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      max-height: 520px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .visual-gallery::-webkit-scrollbar { width: 3px; }
+    .visual-gallery::-webkit-scrollbar-thumb { background: #232733; border-radius: 3px; }
+
+    .fighter-card {
+      background: #10131a;
+      border: 1px solid #1e2330;
+      border-radius: 8px;
+      padding: 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      transition: 0.2s;
+      text-align: center;
+    }
+    .fighter-card:hover { border-color: #e11d48; background: #161a24; transform: translateY(-2px); }
+    .card-thumb-wrap {
+      width: 100%;
+      height: 70px;
+      background: radial-gradient(circle, #252a38 0%, #0d0f14 80%);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .card-thumb { max-height: 100%; max-width: 100%; object-fit: contain; }
+    .card-title { font-size: 10px; font-weight: 800; color: #fff; text-transform: uppercase; line-height: 1.1; }
+    .card-tag { font-size: 9px; font-weight: 700; color: #a1a1aa; text-transform: uppercase; }
+
+    /* МОДАЛЬНІ ВІКНА */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(8px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-card {
+      background: #11141c;
+      border: 1px solid #232838;
+      border-radius: 14px;
+      padding: 24px;
+      max-width: 560px;
+      width: 90%;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.9);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-title { font-family: 'Anton', sans-serif; font-size: 22px; letter-spacing: 1px; }
+    .close-modal-btn { background: none; border: none; color: #71717a; font-size: 22px; cursor: pointer; }
+    .close-modal-btn:hover { color: #fff; }
+
+    .modal-fighters-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-height: 400px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    @page { size: A3 portrait; margin: 0; }
+    @media print {
+      html, body {
+        width: 100% !important;
+        height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: transparent !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+      }
+      .top-navbar, .sidebar, .empty-placeholder, .modal-overlay, #homeView { display: none !important; }
+      #studioView { display: flex !important; padding: 0 !important; margin: 0 !important; }
+      .selected-element { outline: none !important; }
+      .workspace { width: 100vw !important; height: 100vh !important; margin: 0 !important; padding: 0 !important; }
+      .poster-board { width: 100vw !important; height: 100vh !important; box-shadow: none !important; }
+      .fighter-figure img { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="top-navbar">
+    <div class="brand-logo" onclick="openHomeView()">
+      <span class="brand-badge">UFC</span>
+      <span>POSTER STUDIO</span>
+    </div>
+
+    <div class="nav-actions">
+      <button class="nav-btn" id="navViewToggleBtn" onclick="toggleMainView()">🚀 В Студію</button>
+      <button class="nav-btn" id="resumeBtn" onclick="resumeSavedProject()">⚡ Продовжити</button>
+      <button class="nav-btn nav-btn-primary" onclick="openCustomFighterModal()">👤 Створити себе</button>
+    </div>
+  </header>
+
+  <!-- ЕКРАН 1: ГОЛОВНА ВІТРИНА -->
+  <main id="homeView">
+    <div class="hero-section">
+      <div class="hero-tag">Official UFC Graphic Engine</div>
+      <h1 class="hero-title">СТВОРИ СВІЙ ПОСТЕР UFC</h1>
+      <p class="hero-subtitle">Оберіть готовий концептуальний шаблон або відкрийте студію з нуля, щоб налаштувати бійця, 3D-типографіку та кольори октагона.</p>
+      
+      <button class="door-cta-btn" onclick="openStudioWithTemplate('blank')">🚀 ВІДКРИТИ СТУДІЮ (СТВОРИТИ З НУЛЯ)</button>
+    </div>
+
+    <!-- КАТАЛОГ ШАБЛОНІВ -->
+    <section class="catalog-section">
+      <div class="catalog-header">
+        <h2 class="catalog-title">📑 Оберіть стиль шаблону</h2>
+        <span style="font-size: 11px; color: #71717a; text-transform: uppercase;">Клікніть, щоб вибрати бійця для цього стилю</span>
+      </div>
+
+      <div class="templates-grid">
+        <div class="template-card tpl-gold" onclick="promptFighterForTemplate('gold_ppv')">
+          <span class="template-badge">Championship</span>
+          <h3>🏆 PPV Gold Championship</h3>
+          <p>Золотий дзеркальний хром для імені та прізвища, білий фон, 5 раундів.</p>
+          <div class="template-card-footer">Обрати бійця для стилю →</div>
+        </div>
+
+        <div class="template-card tpl-fn" onclick="promptFighterForTemplate('fight_night')">
+          <span class="template-badge">Fight Night</span>
+          <h3>🔴 Fight Night Apex</h3>
+          <p>Темний октагон-бетон, червона аура, мінімалістична лінія, 3 раунди.</p>
+          <div class="template-card-footer">Обрати бійця для стилю →</div>
+        </div>
+
+        <div class="template-card tpl-bmf" onclick="promptFighterForTemplate('bmf_steel')">
+          <span class="template-badge">BMF Belt</span>
+          <h3>⚔️ BMF Cold Steel</h3>
+          <p>Шліфована сталь літер, пояс BMF, глибокий графітовий монохром.</p>
+          <div class="template-card-footer">Обрати бійця для стилю →</div>
+        </div>
+
+        <div class="template-card tpl-custom" onclick="openCustomFighterModal()">
+          <span class="template-badge">Personal</span>
+          <h3>👤 Твій власний дебют</h3>
+          <p>Повне очищення від чужих титулів. Твій прапор, ім'я, чистий нейтральний постер.</p>
+          <div class="template-card-footer">Налаштувати себе →</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ВІТРИНА ВСІХ ГОТОВИХ ПОСТЕРІВ -->
+    <section class="catalog-section">
+      <div class="catalog-header">
+        <h2 class="catalog-title">🔥 Готові постери ростера</h2>
+        <span style="font-size: 11px; color: #71717a; text-transform: uppercase;">Заходьте та редагуйте або скачуйте готове</span>
+      </div>
+
+      <div class="showcase-grid" id="showcaseContainer"></div>
+    </section>
+  </main>
+
+  <!-- ЕКРАН 2: РОБОЧА СТУДІЯ РЕДАКТОРА -->
+  <main id="studioView">
+    
+    <!-- ЛІВА ПАНЕЛЬ -->
+    <aside class="sidebar sidebar-left">
+      <div class="sidebar-section">
+        <div class="btn-grid">
+          <button class="btn btn-secondary" onclick="openHomeView()">← В меню</button>
+          <button class="btn btn-secondary" onclick="undoAction()">↺ Скасувати (Z)</button>
+        </div>
+      </div>
+
+      <!-- ФОРМАТ ПОСТЕРА -->
+      <div class="sidebar-section">
+        <div class="section-title">📐 Формат постера</div>
+        <select id="aspectRatioSelect" onchange="changeAspectRatio(this.value)">
+          <option value="poster">Постер A3 (Вертикальний 720x1020)</option>
+          <option value="story">Instagram / TikTok Story (9:16)</option>
+          <option value="square">Квадрат соцмереж (1:1)</option>
+        </select>
+      </div>
+
+      <!-- ТРАНСФОРМАЦІЯ: МАСШТАБ, ПОВОРОТ, ШАРИ -->
+      <div class="sidebar-section">
+        <div class="section-title">
+          <span>📐 Елемент</span>
+          <span class="target-badge" id="targetLabel">Не вибрано</span>
+        </div>
+        
+        <div class="slider-row">
+          <div class="slider-header"><span>Масштаб:</span></div>
+          <input type="range" id="selectedScale" min="0.4" max="2.2" step="0.01" value="1.0" oninput="updateSelectedScale(this.value)" onchange="saveUndoSnapshot()">
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-header"><span>Кут повороту:</span><span id="rotValLabel">0°</span></div>
+          <input type="range" id="selectedRotation" min="-45" max="45" step="1" value="0" oninput="updateSelectedRotation(this.value)" onchange="saveUndoSnapshot()">
+        </div>
+
+        <div class="btn-grid">
+          <button class="btn btn-secondary" onclick="snapCurrentToCenter()">🎯 Центрувати</button>
+          <button class="btn btn-secondary" onclick="setElementLayer('top')">🔝 На передній план</button>
+        </div>
+
+        <div class="btn-grid">
+          <button class="btn btn-secondary" onclick="setElementLayer('back')">🔙 За бійця</button>
+          <button class="btn btn-secondary" onclick="adjustElementLayer(3)">▲ Шар вище</button>
+        </div>
+
+        <div class="btn-grid">
+          <button class="btn btn-danger" onclick="deleteSelectedElement()">🗑️ Видалити</button>
+          <button class="btn btn-secondary" onclick="restoreAllElements()">↺ Відновити</button>
+        </div>
+      </div>
+
+      <!-- НОВИЙ БЛОК: КЕРУВАННЯ ЦИФРОЮ / РАНГОМ БІЙЦЯ -->
+      <div class="sidebar-section">
+        <div class="section-title">🔢 Цифра / Ранг бою (#Rank)</div>
+        <input type="text" id="rankInput" placeholder="Цифра або статус (наприклад: 2, 12, C, BMF)" oninput="setRankText(this.value)">
+        
+        <div class="color-row">
+          <span>Колір цифри та рамки:</span>
+          <input type="color" id="rankColorPicker" value="#ffffff" onchange="setRankCustomColor(this.value)">
+        </div>
+
+        <div class="slider-header" style="margin-top:2px;"><span>Швидкі кольори:</span></div>
+        <div class="color-swatches-grid">
+          <button class="swatch-btn" style="background:#ffffff;" onclick="setRankColorPreset('#ffffff')" title="Білий"></button>
+          <button class="swatch-btn" style="background:#d4af37;" onclick="setRankColorPreset('#d4af37')" title="Золото"></button>
+          <button class="swatch-btn" style="background:#e11d48;" onclick="setRankColorPreset('#e11d48')" title="Червоний"></button>
+          <button class="swatch-btn" style="background:#38bdf8;" onclick="setRankColorPreset('#38bdf8')" title="Синій"></button>
+          <button class="swatch-btn" style="background:#10b981;" onclick="setRankColorPreset('#10b981')" title="Смарагд"></button>
+        </div>
+
+        <div class="btn-grid" style="margin-top: 3px;">
+          <button class="btn btn-secondary" onclick="setRankStyleMode('outline')">Контур (Outline)</button>
+          <button class="btn btn-secondary" onclick="setRankStyleMode('filled')">Заливка (Filled)</button>
+        </div>
+        <button class="btn btn-secondary" style="border-color:#d4af37;" onclick="setRankStyleMode('gold')">🏆 Чемпіонський пояс (Gold)</button>
+      </div>
+
+      <!-- ШРИФТ ТА КОНТУРНИЙ OUTLINE -->
+      <div class="sidebar-section">
+        <div class="section-title">✨ Шрифт та ефекти літер</div>
+        <select id="textFinishSelect" onchange="changeTextFinish(this.value)">
+          <option value="finish-solid">Звичайний колір (Solid)</option>
+          <option value="finish-gold-chrome">🏆 Золотий хром (Gold Chrome)</option>
+          <option value="finish-silver-steel">⚔️ Сталь BMF (Silver Steel)</option>
+          <option value="finish-outline">🔳 Контурний прозорий (Outline)</option>
+        </select>
+        
+        <div class="color-row">
+          <span>Колір тексту:</span>
+          <input type="color" id="nameColorPicker" value="#ffffff" onchange="setCustomNameColor(this.value)">
+        </div>
+
+        <div class="color-row">
+          <span>Колір тіні/світіння:</span>
+          <input type="color" id="glowColorPicker" value="#e11d48" onchange="updateTextGlow()">
+        </div>
+        <div class="slider-row">
+          <div class="slider-header"><span>Розмиття тіні:</span></div>
+          <input type="range" id="glowBlurSlider" min="0" max="40" step="1" value="0" oninput="updateTextGlow()" onchange="saveUndoSnapshot()">
+        </div>
+      </div>
+
+      <!-- СТИЛЬ ПРІЗВИСЬКА -->
+      <div class="sidebar-section">
+        <div class="section-title">🏷️ Стиль прізвиська</div>
+        <select id="nickStyleSelect" onchange="changeNickStyle(this.value)">
+          <option value="nick-style-gold-box">Золота чемпіонська плашка</option>
+          <option value="nick-style-dark-hud">Темний HUD-бейджик (BMF)</option>
+          <option value="nick-style-line">Мінімалізм з лінією</option>
+          <option value="nick-style-minimal">Чистий золотий текст</option>
+        </select>
+      </div>
+
+      <!-- БЕЙДЖІ БОЮ + ФОРМАТ РАУНДІВ -->
+      <div class="sidebar-section">
+        <div class="section-title">🛡️ Офіційні бейджі бою</div>
+        
+        <div class="slider-row" style="margin-bottom: 4px;">
+          <div class="slider-header"><span>Формат раундів:</span></div>
+          <select id="roundPresetSelect" onchange="setRoundPreset(this.value)">
+            <option value="3 ROUNDS BOUT">3 Раунди (Звичайний бій)</option>
+            <option value="5 ROUNDS MAIN EVENT">5 Раундів (Main Event)</option>
+            <option value="5 ROUNDS TITLE BOUT">5 Раундів (Title Fight)</option>
+            <option value="5 ROUNDS BMF BOUT">5 Раундів (BMF Title)</option>
+          </select>
+        </div>
+
+        <div class="btn-grid">
+          <button class="btn btn-secondary" id="badgeUfcBtn" onclick="toggleBadge('badgeUfc')">UFC Logo</button>
+          <button class="btn btn-secondary" id="badgeRoundsBtn" onclick="toggleBadge('badgeRounds')">Раунди бою</button>
+        </div>
+        <button class="btn btn-secondary" id="badgeTournBtn" onclick="toggleBadge('badgeTourn')">Бейдж турніру</button>
+      </div>
+
+      <!-- ТЕКСТУРИ ДРУКУ -->
+      <div class="sidebar-section">
+        <div class="section-title">🎞️ Текстура друку</div>
+        <select id="textureSelect" onchange="changeTexture(this.value)">
+          <option value="none">Без текстури</option>
+          <option value="texture-grain">Film Grain (Зерно плівки)</option>
+          <option value="texture-halftone">Halftone Dots (Газетний растр)</option>
+          <option value="texture-grunge">Dark Grunge (Шорсткість октагона)</option>
+          <option value="texture-concrete">🧱 Raw Concrete (Бетон залу)</option>
+        </select>
+        <div class="slider-row">
+          <div class="slider-header"><span>Прозорість:</span></div>
+          <input type="range" id="textureOpacity" min="0" max="0.7" step="0.05" value="0.25" oninput="updateTextureOpacity(this.value)">
+        </div>
+      </div>
+
+      <!-- АТМОСФЕРА ТА СТУДІЙНЕ СВІТЛО -->
+      <div class="sidebar-section">
+        <div class="section-title">🎨 Атмосфера октагона та фон</div>
+        
+        <select id="themeSelect" onchange="changeTheme(this.value)">
+          <option value="theme-dark">Темний графіт</option>
+          <option value="theme-gold-white">Чемпіонське золото</option>
+          <option value="theme-crimson">Октагон Червоний</option>
+          <option value="theme-octagon-blue">Глибокий синій</option>
+          <option value="theme-split-corner">⚔️ Розпил кутків (Red vs Blue)</option>
+        </select>
+
+        <div class="btn-grid">
+          <button class="btn btn-secondary" id="strobeBtn" onclick="toggleStudioStrobe()">💡 Студійне світло</button>
+          <button class="btn btn-secondary" id="spotlightBtn" onclick="toggleSpotlight()">🔦 Прожектор</button>
+        </div>
+
+        <div class="btn-grid">
+          <button class="btn btn-secondary btn-active" id="auraBtn" onclick="toggleAura()">Аура</button>
+          <button class="btn btn-secondary" id="noirBtn" onclick="toggleFighterNoir()">🖤 Нуар бійця</button>
+        </div>
+        
+        <div class="btn-grid">
+          <button class="btn btn-secondary" id="taleBtn" onclick="toggleTaleOfTape()">📊 Tale of Tape</button>
+          <button class="btn btn-secondary" id="eventBarBtn" onclick="toggleEventBar()">Event Bar</button>
+        </div>
+
+        <div class="slider-row" style="margin-top: 4px;">
+          <div class="slider-header"><span>Рекорд бійця:</span></div>
+          <div class="btn-grid">
+            <button class="btn btn-active" id="recEventBtn" onclick="setRecordMode(false)">На момент бою</button>
+            <button class="btn btn-secondary" id="recCurrentBtn" onclick="setRecordMode(true)">Дійсний зараз</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ЕКСПОРТ -->
+      <div class="sidebar-section">
+        <button class="btn btn-green" onclick="downloadPNG()">⚡ Завантажити PNG</button>
+        <button class="btn btn-secondary" onclick="safePrintPoster()">Зберегти PDF для друку</button>
+        <div class="btn-grid" style="margin-top: 4px;">
+          <button class="btn btn-secondary" onclick="exportProjectJSON()">💾 Зберегти проєкт</button>
+          <button class="btn btn-secondary" onclick="document.getElementById('projectFileInput').click()">📂 Відкрити проєкт</button>
+        </div>
+      </div>
+
+      <input type="file" id="projectFileInput" accept=".json" style="display:none" onchange="importProjectJSON(event)">
+      <input type="file" id="fighterInput" accept="image/*" style="display:none" onchange="loadFighter(event)">
+      <input type="file" id="bgInput" accept="image/*" style="display:none" onchange="loadBg(event)">
+    </aside>
+
+    <!-- ЦЕНТР: ПОЛОТНО ПОСТЕРА A3 -->
+    <section class="workspace">
+      <div class="poster-board theme-empty" id="board" onclick="deselectAll(event)">
+        <img id="bgImg" class="poster-bg-img" alt="Background">
+        
+        <div class="studio-strobe-layer" id="studioStrobeLayer"></div>
+        <div class="spotlight-layer" id="spotlightLayer"></div>
+        <div class="texture-overlay" id="textureLayer"></div>
+
+        <div class="empty-placeholder" id="placeholder">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#52525b" stroke-width="1.5">
+            <circle cx="12" cy="8" r="5"/>
+            <path d="M20 21a8 8 0 1 0-16 0"/>
+          </svg>
+          <span>Оберіть бійця праворуч або налаштуйте постер</span>
+        </div>
+
+        <!-- БЕЙДЖІ: ВІЛЬНО ПЕРЕМІЩУВАНІ, БЕЗ НАКЛАДАНЬ -->
+        <div class="drag-element badge-tournament" id="badgeTourn" data-name="Бейдж турніру" contenteditable="true">UFC 302</div>
+        <div class="drag-element badge-rounds" id="badgeRounds" data-name="Бейдж раундів" contenteditable="true">3 ROUNDS BOUT</div>
+        <div class="drag-element badge-ufc-logo" id="badgeUfc" data-name="Бейдж UFC">UFC</div>
+
+        <div class="drag-element hud-broadcast-bar" id="eventBar" data-name="Плашка турніру" contenteditable="true">UFC 302 • NEWARK • LIGHTWEIGHT TITLE</div>
+        
+        <!-- ЦИФРА / РАНГ БІЙЦЯ -->
+        <div class="drag-element rank-badge" id="rankBadge" data-name="Цифра/Ранг">2</div>
+
+        <div class="drag-element typography-group" id="typeGroup" data-name="Ім'я та прізвище">
+          <div class="txt-first-name" id="firstNameTxt" contenteditable="true" oninput="autoFitTypography()">DUSTIN</div>
+          <div class="txt-last-name" id="lastNameTxt" contenteditable="true" oninput="autoFitTypography()">POIRIER</div>
+        </div>
+
+        <div class="drag-element fighter-figure" id="fighterFigure" data-name="Боєць">
+          <div class="fighter-aura" id="fighterAura"></div>
+          <img id="fighterImg" src="" alt="Fighter" style="display:none;">
+        </div>
+
+        <!-- TALE OF THE TAPE -->
+        <div class="drag-element hud-tale-of-tape" id="hudTaleOfTape" data-name="Паспорт Tale of Tape">
+          <div class="tale-item"><span class="tale-label">AGE</span><span class="tale-val" id="tapeAge" contenteditable="true">35</span></div>
+          <div class="tale-item"><span class="tale-label">HEIGHT</span><span class="tale-val" id="tapeHeight" contenteditable="true">5'9"</span></div>
+          <div class="tale-item"><span class="tale-label">REACH</span><span class="tale-val" id="tapeReach" contenteditable="true">72"</span></div>
+          <div class="tale-item"><span class="tale-label">STANCE</span><span class="tale-val" id="tapeStance" contenteditable="true">SOUTHPAW</span></div>
+        </div>
+
+        <div class="drag-element hud-stats" id="hudStats" data-name="Статистика">
+          <div class="hud-division-row">
+            <span id="flagContainer"></span>
+            <span class="hud-division" id="divisionTxt" contenteditable="true">LIGHTWEIGHT</span>
+          </div>
+          <div class="hud-record" id="recordTxt" contenteditable="true">30 - 8 - 0</div>
+          <div class="hud-sub-stats" id="subStatsTxt" contenteditable="true">22 FINISHES • 15 KO • 7 SUB</div>
+        </div>
+
+        <div class="drag-element nickname-tag nick-style-line" id="nickElem" data-name="Прізвисько" contenteditable="true">"THE DIAMOND"</div>
+      </div>
+    </section>
+
+    <!-- ПРАВА ПАНЕЛЬ -->
+    <aside class="sidebar sidebar-right">
+      <div class="sidebar-section">
+        <div class="section-title">🔍 Живий пошук бійця</div>
+        <div class="search-wrapper">
+          <input type="text" id="fighterSearch" class="search-input" placeholder="Введіть ім'я..." autocomplete="off" spellcheck="false" oninput="handleSearch(this.value)">
+          <div class="suggestions-list" id="suggestionsBox"></div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="section-title">
+          <span>🖼️ Ростер бійців (13)</span>
+          <span style="font-size:9px; color:#38bdf8;">images/</span>
+        </div>
+        <div class="filter-tabs">
+          <button class="tab-btn active-tab" onclick="filterGallery('all', this)">Всі</button>
+          <button class="tab-btn" onclick="filterGallery('champion', this)">Чемпіони</button>
+          <button class="tab-btn" onclick="filterGallery('lightweight', this)">Легка вага</button>
+          <button class="tab-btn" onclick="filterGallery('featherweight', this)">Напівлегка</button>
+        </div>
+        <div class="visual-gallery" id="cardsGallery"></div>
+        <button class="btn btn-secondary" onclick="openFighterPicker()">+ Завантажити власне PNG</button>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- МОДАЛЬНІ ВІКНА -->
+  <div class="modal-overlay" id="templateFighterModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="tplModalTitle">🎯 ОБЕРІТЬ БІЙЦЯ ДЛЯ ЦЬОГО СТИЛЮ</h3>
+        <button class="close-modal-btn" onclick="closeTemplateFighterModal()">✕</button>
+      </div>
+      <div class="modal-fighters-grid" id="modalFightersContainer"></div>
+      <button class="btn btn-secondary" onclick="closeTemplateFighterModal(); openCustomFighterModal();">+ Створити своє ім'я з цим стилем</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="customFighterModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">👤 СТВОРИТИ СВІЙ ПОСТЕР</h3>
+        <button class="close-modal-btn" onclick="closeCustomFighterModal()">✕</button>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <input type="text" id="custFn" placeholder="Ваше ім'я (наприклад: ІЛЛЯ)">
+        <input type="text" id="custLn" placeholder="Ваше прізвище (наприклад: РЕП)">
+        <input type="text" id="custNick" placeholder='Прізвисько (наприклад: "ТИГР" або залиште порожнім)'>
+        <input type="text" id="custDiv" placeholder="Вагова категорія (наприклад: LIGHTWEIGHT)">
+        <input type="text" id="custRec" placeholder="Ваш рекорд (наприклад: 0 - 0 - 0 або 21 - 1 - 0)">
+        
+        <select id="custFlag">
+          <option value="ukraine">🇺🇦 Україна</option>
+          <option value="usa">🇺🇸 США</option>
+          <option value="brazil">🇧🇷 Бразилія</option>
+          <option value="ireland">🇮🇪 Ірландія</option>
+          <option value="spain">🇪🇸 Іспанія</option>
+          <option value="georgia">🇬🇪 Грузія</option>
+          <option value="poland">🇵🇱 Польща</option>
+          <option value="uk">🇬🇧 Велика Британія</option>
+        </select>
+
+        <button class="btn btn-secondary" onclick="openFighterPicker()">+ Завантажити вирізане фото (PNG)</button>
+        <button class="btn btn-green" onclick="submitCustomFighter()">Зайти в Студію з цим постером →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const flags = {
+      ukraine: `<svg class="flag-icon" viewBox="0 0 640 480"><g fill-rule="evenodd" stroke-width="1pt"><path fill="#ffd500" d="M0 240h640v240H0z"/><path fill="#005bbb" d="M0 0h640v240H0z"/></g></svg>`,
+      usa: `<svg class="flag-icon" viewBox="0 0 640 480"><g fill-rule="evenodd"><path fill="#bd3d44" d="M0 0h640v480H0z"/><path stroke="#fff" stroke-width="37" d="M0 55.4h640M0 129.2h640M0 203.1h640M0 277h640M0 350.8h640M0 424.6h640"/><path fill="#192f5d" d="M0 0h256v258.5H0z"/></g></svg>`,
+      brazil: `<svg class="flag-icon" viewBox="0 0 640 480"><path fill="#009c3b" d="M0 0h640v480H0z"/><path fill="#ffdf00" d="M320 40L600 240 320 440 40 240z"/><circle cx="320" cy="240" r="100" fill="#002776"/></svg>`,
+      spain: `<svg class="flag-icon" viewBox="0 0 640 480"><path fill="#c60b1e" d="M0 0h640v480H0z"/><path fill="#ffc400" d="M0 120h640v240H0z"/></svg>`,
+      ecuador: `<svg class="flag-icon" viewBox="0 0 640 480"><path fill="#ffdd00" d="M0 0h640v240H0z"/><path fill="#034ea2" d="M0 240h640v120H0z"/><path fill="#ed1c24" d="M0 360h640v120H0z"/></svg>`,
+      myanmar: `<svg class="flag-icon" viewBox="0 0 640 480"><path fill="#fecb00" d="M0 0h640v160H0z"/><path fill="#34b233" d="M0 160h640v160H0z"/><path fill="#ea2839" d="M0 320h640v160H0z"/></svg>`,
+      ireland: `<svg class="flag-icon" viewBox="0 0 640 480"><g fill-rule="evenodd"><path fill="#169b62" d="M0 0h213.3v480H0z"/><path fill="#ffffff" d="M213.3 0h213.4v480H213.3z"/><path fill="#ff883e" d="M426.7 0H640v480H426.7z"/></g></svg>`,
+      georgia: `<svg class="flag-icon" viewBox="0 0 640 480"><path fill="#fff" d="M0 0h640v480H0z"/><path fill="#f00" d="M272 0h96v480h-96zM0 192h640v96H0z"/></svg>`,
+      poland: `<svg class="flag-icon" viewBox="0 0 640 480"><g fill-rule="evenodd"><path fill="#fff" d="M0 0h640v240H0z"/><path fill="#dc143c" d="M0 240h640v240H0z"/></g></svg>`,
+      uk: `<svg class="flag-icon" viewBox="0 0 640 480"><path fill="#012169" d="M0 0h640v480H0z"/><path fill="#fff" d="M75 0l245 184L565 0h75v56L436 240l204 184v56h-75L320 296 75 480H0v-56l204-184L0 56V0h75z"/><path fill="#c8102e" d="M424 288l216 162v30h-40L384 318zM640 0v30L440 180h40L640 30zM0 480v-30l200-150h-40L0 450zM0 0v30l200 150h-40L0 30z"/><path fill="#fff" d="M240 0h160v480H240zM0 160h640v160H0z"/><path fill="#c8102e" d="M267 0h106v480H267zM0 187h640v106H0z"/></svg>`
+    };
+
+    /* БАЗА 13 БІЙЦІВ */
+    const fightersDB = [
+      {
+        id: 'poirier', name: 'Dustin Poirier',
+        fn: 'DUSTIN', ln: 'POIRIER', nick: '"THE DIAMOND"', rank: '2', rankStyle: '',
+        div: 'LIGHTWEIGHT', category: 'lightweight', event: 'UFC 302 • NEWARK • LIGHTWEIGHT TITLE',
+        tournBadge: 'UFC 302', roundsBadge: '5 ROUNDS TITLE BOUT',
+        recEvent: '30 - 8 - 0', subEvent: '22 FINISHES • 15 KO • 7 SUB',
+        recCurrent: '30 - 9 - 0', subCurrent: '22 FINISHES • 15 KO • 7 SUB',
+        flag: flags.usa, theme: 'theme-octagon-blue', nickStyle: 'nick-style-line', 
+        finish: 'finish-solid', file: 'poirier',
+        age: '35', height: "5'9\"", reach: '72"', stance: 'SOUTHPAW'
+      },
+      {
+        id: 'holloway', name: 'Max Holloway',
+        fn: 'MAX', ln: 'HOLLOWAY', nick: '"BLESSED"', rank: 'BMF', rankStyle: 'rank-bmf',
+        div: 'LIGHTWEIGHT', category: 'lightweight', event: 'UFC 300 • LAS VEGAS • BMF CHAMPIONSHIP',
+        tournBadge: 'UFC 300', roundsBadge: '5 ROUNDS BMF BOUT',
+        recEvent: '25 - 7 - 0', subEvent: '13 FINISHES • 11 KO • 2 SUB',
+        recCurrent: '26 - 8 - 0', subCurrent: '14 FINISHES • 12 KO • 2 SUB',
+        flag: flags.usa, theme: 'theme-dark', nickStyle: 'nick-style-dark-hud', 
+        finish: 'finish-silver-steel', file: 'holloway', fallbacks: ['Firefly (7).jpg', 'Firefly (7).png'],
+        age: '32', height: "5'11\"", reach: '69"', stance: 'ORTHODOX'
+      },
+      {
+        id: 'mcgregor', name: 'Conor McGregor',
+        fn: 'CONOR', ln: 'MCGREGOR', nick: '"THE NOTORIOUS"', rank: 'C', rankStyle: 'rank-gold',
+        div: 'LIGHTWEIGHT', category: 'champion', event: 'UFC 205 • MADISON SQUARE GARDEN • CHAMP VS CHAMP',
+        tournBadge: 'UFC 205', roundsBadge: '5 ROUNDS TITLE BOUT',
+        recEvent: '20 - 3 - 0', subEvent: '18 FINISHES • 18 KO',
+        recCurrent: '22 - 6 - 0', subCurrent: '20 FINISHES • 19 KO • 1 SUB',
+        flag: flags.ireland, theme: 'theme-gold-white', nickStyle: 'nick-style-gold-box', 
+        finish: 'finish-gold-chrome', file: 'mcgregor', fallbacks: ['Firefly (4).jpg', 'Firefly (4).png'],
+        age: '36', height: "5'9\"", reach: '74"', stance: 'SOUTHPAW'
+      },
+      {
+        id: 'mcgregor2', name: 'Conor McGregor (Поза 2)',
+        fn: 'CONOR', ln: 'MCGREGOR', nick: '"THE NOTORIOUS"', rank: 'C', rankStyle: 'rank-gold',
+        div: 'LIGHTWEIGHT', category: 'lightweight', event: 'UFC 205 • MADISON SQUARE GARDEN',
+        tournBadge: 'UFC 205', roundsBadge: '5 ROUNDS TITLE BOUT',
+        recEvent: '20 - 3 - 0', subEvent: '18 FINISHES',
+        recCurrent: '22 - 6 - 0', subCurrent: '20 FINISHES',
+        flag: flags.ireland, theme: 'theme-dark', nickStyle: 'nick-style-line', 
+        finish: 'finish-solid', file: 'mcgregor2', fallbacks: ['Firefly (6).jpg', 'Firefly (6).png'],
+        age: '36', height: "5'9\"", reach: '74"', stance: 'SOUTHPAW'
+      },
+      {
+        id: 'topuria', name: 'Ilia Topuria',
+        fn: 'ILIA', ln: 'TOPURIA', nick: '"EL MATADOR"', rank: 'C', rankStyle: 'rank-gold',
+        div: 'FEATHERWEIGHT', category: 'champion', event: 'UFC 308 • ABU DHABI • TITLE DEFENSE',
+        tournBadge: 'UFC 308', roundsBadge: '5 ROUNDS TITLE BOUT',
+        recEvent: '15 - 0 - 0', subEvent: '12 FINISHES • 8 KO • 4 SUB',
+        recCurrent: '16 - 0 - 0', subCurrent: '13 FINISHES • 9 KO • 4 SUB',
+        flag: flags.spain, theme: 'theme-crimson', nickStyle: 'nick-style-line', 
+        finish: 'finish-solid', file: 'topuria',
+        age: '27', height: "5'7\"", reach: '69"', stance: 'ORTHODOX'
+      },
+      {
+        id: 'poirier_interim', name: 'Dustin Poirier (Gold IC)',
+        fn: 'DUSTIN', ln: 'POIRIER', nick: '"THE DIAMOND"', rank: 'IC', rankStyle: 'rank-gold',
+        div: 'LIGHTWEIGHT', category: 'champion', event: 'UFC 236 • ATLANTA • INTERIM CHAMPIONSHIP',
+        tournBadge: 'UFC 236', roundsBadge: '5 ROUNDS TITLE BOUT',
+        recEvent: '24 - 5 - 0', subEvent: '19 FINISHES • 12 KO • 7 SUB',
+        recCurrent: '30 - 9 - 0', subCurrent: '22 FINISHES • 15 KO • 7 SUB',
+        flag: flags.usa, theme: 'theme-gold-white', nickStyle: 'nick-style-line', 
+        finish: 'finish-gold-chrome', file: 'poirier',
+        age: '30', height: "5'9\"", reach: '72"', stance: 'SOUTHPAW'
+      },
+      {
+        id: 'pereira', name: 'Alex Pereira',
+        fn: 'ALEX', ln: 'PEREIRA', nick: '"POATAN"', rank: 'C', rankStyle: 'rank-gold',
+        div: 'LIGHT HEAVYWEIGHT', category: 'champion', event: 'UFC 300 • LAS VEGAS • LIGHT HEAVYWEIGHT TITLE',
+        tournBadge: 'UFC 300', roundsBadge: '5 ROUNDS TITLE BOUT',
+        recEvent: '9 - 2 - 0', subEvent: '7 FINISHES • 7 KO',
+        recCurrent: '12 - 2 - 0', subCurrent: '10 FINISHES • 10 KO',
+        flag: flags.brazil, theme: 'theme-dark', nickStyle: 'nick-style-gold-box', 
+        finish: 'finish-gold-chrome', file: 'pereira',
+        age: '37', height: "6'4\"", reach: '79"', stance: 'ORTHODOX'
+      },
+      {
+        id: 'morales', name: 'Michael Morales',
+        fn: 'MICHAEL', ln: 'MORALES', nick: '', rank: '12', rankStyle: '',
+        div: 'WELTERWEIGHT', category: 'welterweight', event: 'UFC 306 • THE SPHERE • WELTERWEIGHT BOUT',
+        tournBadge: 'UFC 306', roundsBadge: '3 ROUNDS BOUT',
+        recEvent: '16 - 0 - 0', subEvent: '12 FINISHES • 11 KO • 1 SUB',
+        recCurrent: '17 - 0 - 0', subCurrent: '13 FINISHES • 11 KO • 2 SUB',
+        flag: flags.ecuador, theme: 'theme-crimson', nickStyle: 'nick-style-dark-hud', 
+        finish: 'finish-solid', file: 'morales', fallbacks: ['Firefly (3).png', 'Firefly (3).jpg'],
+        age: '24', height: "6'0\"", reach: '79"', stance: 'ORTHODOX'
+      },
+      {
+        id: 'morales2', name: 'Michael Morales (Поза 2)',
+        fn: 'MICHAEL', ln: 'MORALES', nick: '', rank: '12', rankStyle: '',
+        div: 'WELTERWEIGHT', category: 'welterweight', event: 'UFC 306 • THE SPHERE',
+        tournBadge: 'UFC 306', roundsBadge: '3 ROUNDS BOUT',
+        recEvent: '16 - 0 - 0', subEvent: '12 FINISHES',
+        recCurrent: '17 - 0 - 0', subCurrent: '13 FINISHES',
+        flag: flags.ecuador, theme: 'theme-crimson', nickStyle: 'nick-style-dark-hud', 
+        finish: 'finish-solid', file: 'morales2', fallbacks: ['Firefly (5).png', 'Firefly (5).jpg'],
+        age: '24', height: "6'0\"", reach: '79"', stance: 'ORTHODOX'
+      },
+      {
+        id: 'jones', name: 'Jon Jones',
+        fn: 'JON', ln: 'JONES', nick: '"BONES"', rank: 'C', rankStyle: 'rank-gold',
+        div: 'HEAVYWEIGHT', category: 'champion', event: 'UFC 285 • LAS VEGAS • HEAVYWEIGHT TITLE',
+        tournBadge: 'UFC 285', roundsBadge: '5 ROUNDS TITLE BOUT',
+        recEvent: '26 - 1 - 0', subEvent: '16 FINISHES • 10 KO • 6 SUB',
+        recCurrent: '27 - 1 - 0', subCurrent: '17 FINISHES • 10 KO • 7 SUB',
+        flag: flags.usa, theme: 'theme-gold-white', nickStyle: 'nick-style-gold-box', 
+        finish: 'finish-gold-chrome', file: 'jones',
+        age: '37', height: "6'4\"", reach: '84"', stance: 'ORTHODOX'
+      },
+      {
+        id: 'pantoja', name: 'Alexandre Pantoja',
+        fn: 'ALEXANDRE', ln: 'PANTOJA', nick: '"THE CANNIBAL"', rank: 'C', rankStyle: 'rank-gold',
+        div: 'FLYWEIGHT', category: 'champion', event: 'UFC 301 • RIO DE JANEIRO • FLYWEIGHT TITLE',
+        tournBadge: 'UFC 301', roundsBadge: '5 ROUNDS TITLE BOUT',
+        recEvent: '27 - 5 - 0', subEvent: '18 FINISHES • 8 KO • 10 SUB',
+        recCurrent: '28 - 5 - 0', subCurrent: '18 FINISHES • 8 KO • 10 SUB',
+        flag: flags.brazil, theme: 'theme-dark', nickStyle: 'nick-style-gold-box', 
+        finish: 'finish-solid', file: 'pantoja',
+        age: '34', height: "5'5\"", reach: '67"', stance: 'SOUTHPAW'
+      },
+      {
+        id: 'van', name: 'Joshua Van',
+        fn: 'JOSHUA', ln: 'VAN', nick: '"THE FEARLESS"', rank: 'C', rankStyle: 'rank-gold',
+        div: 'FLYWEIGHT', category: 'featherweight', event: 'UFC ON ABC • MAIN CARD',
+        tournBadge: 'UFC ABC', roundsBadge: '3 ROUNDS BOUT',
+        recEvent: '10 - 2 - 0', subEvent: '8 FINISHES',
+        recCurrent: '17 - 2 - 0', subCurrent: '12 FINISHES',
+        flag: flags.myanmar, theme: 'theme-gold-white', nickStyle: 'nick-style-gold-box', 
+        finish: 'finish-solid', file: 'van',
+        age: '22', height: "5'5\"", reach: '65"', stance: 'ORTHODOX'
+      },
+      {
+        id: 'ruffy', name: 'Mauricio Ruffy',
+        fn: 'MAURICIO', ln: 'RUFFY', nick: '', rank: '7', rankStyle: '',
+        div: 'LIGHTWEIGHT', category: 'lightweight', event: 'UFC 301 • RIO DE JANEIRO',
+        tournBadge: 'UFC 301', roundsBadge: '3 ROUNDS BOUT',
+        recEvent: '10 - 1 - 0', subEvent: '10 FINISHES',
+        recCurrent: '14 - 1 - 0', subCurrent: '13 FINISHES',
+        flag: flags.brazil, theme: 'theme-gold-white', nickStyle: 'nick-style-dark-hud', 
+        finish: 'finish-solid', file: 'ruffy',
+        age: '28', height: "5'10\"", reach: '72"', stance: 'ORTHODOX'
+      },
+      {
+        id: 'oliveira', name: 'Charles Oliveira',
+        fn: 'CHARLES', ln: 'OLIVEIRA', nick: '"DO BRONX"', rank: '1', rankStyle: '',
+        div: 'LIGHTWEIGHT', category: 'lightweight', event: 'UFC 300 • LAS VEGAS',
+        tournBadge: 'UFC 300', roundsBadge: '3 ROUNDS BOUT',
+        recEvent: '34 - 9 - 0', subEvent: '31 FINISHES',
+        recCurrent: '34 - 10 - 0', subCurrent: '31 FINISHES',
+        flag: flags.brazil, theme: 'theme-crimson', nickStyle: 'nick-style-dark-hud', 
+        finish: 'finish-solid', file: 'oliveira',
+        age: '34', height: "5'10\"", reach: '74"', stance: 'ORTHODOX'
+      }
+    ];
+
+    let currentFighterObj = null;
+    let isCurrentRecordMode = false;
+    let activeCategory = 'all';
+    let pendingTemplateId = null;
+
+    /* СТЕК СКАСУВАННЯ */
+    const undoStack = [];
+
+    function saveUndoSnapshot() {
+      if (undoStack.length > 30) undoStack.shift();
+      undoStack.push(getCurrentStateJSON());
+    }
+
+    function undoAction() {
+      if (undoStack.length <= 1) {
+        alert('Більше немає дій для скасування.');
+        return;
+      }
+      undoStack.pop();
+      const prevState = undoStack[undoStack.length - 1];
+      applyStateFromJSON(prevState);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+        if (!document.activeElement.isContentEditable && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault();
+          undoAction();
+        }
+      }
+    });
+
+    /* НАВІГАЦІЯ */
+    function openHomeView() {
+      document.getElementById('homeView').style.display = 'flex';
+      document.getElementById('studioView').style.display = 'none';
+      document.getElementById('navViewToggleBtn').innerText = '🚀 В Студію';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openStudioView() {
+      document.getElementById('homeView').style.display = 'none';
+      document.getElementById('studioView').style.display = 'flex';
+      document.getElementById('navViewToggleBtn').innerText = '🏠 В Каталог меню';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMainView() {
+      const isHome = document.getElementById('homeView').style.display !== 'none';
+      if (isHome) { openStudioView(); } else { openHomeView(); }
+    }
+
+    /* ФОРМАТИ ПОСТЕРА */
+    function changeAspectRatio(format) {
+      saveUndoSnapshot();
+      const board = document.getElementById('board');
+      if (format === 'story') {
+        board.style.width = '630px';
+        board.style.height = '1120px';
+      } else if (format === 'square') {
+        board.style.width = '720px';
+        board.style.height = '720px';
+      } else {
+        board.style.width = '720px';
+        board.style.height = '1020px';
+      }
+      autoSaveState();
+    }
+
+    /* ОБЕРТАННЯ ТА МАСШТАБ */
+    const elementRotations = new Map();
+    const elementScales = new Map();
+
+    function updateSelectedRotation(deg) {
+      if (!currentSelectedEl) return;
+      const d = parseInt(deg);
+      elementRotations.set(currentSelectedEl, d);
+      document.getElementById('rotValLabel').innerText = `${d}°`;
+      applyElementTransform(currentSelectedEl);
+      autoSaveState();
+    }
+
+    function updateSelectedScale(val) {
+      if (!currentSelectedEl) return;
+      const scale = parseFloat(val);
+      elementScales.set(currentSelectedEl, scale);
+      applyElementTransform(currentSelectedEl);
+      autoSaveState();
+    }
+
+    function applyElementTransform(el) {
+      const scale = elementScales.get(el) || 1.0;
+      const rot = elementRotations.get(el) || 0;
+
+      if (el.id === 'fighterFigure') {
+        const img = el.querySelector('img');
+        if (img) img.style.height = Math.round(700 * scale) + 'px';
+        el.style.transform = `rotate(${rot}deg)`;
+      } else {
+        el.style.transform = `scale(${scale}) rotate(${rot}deg)`;
+      }
+    }
+
+    /* МЕНЕДЖЕР ШАРІВ */
+    function setElementLayer(type) {
+      if (!currentSelectedEl) return;
+      saveUndoSnapshot();
+      if (type === 'top') {
+        currentSelectedEl.style.zIndex = '15';
+      } else if (type === 'back') {
+        currentSelectedEl.style.zIndex = '3';
+      }
+      document.getElementById('targetLabel').innerText = `${currentSelectedEl.getAttribute('data-name')} (Z:${currentSelectedEl.style.zIndex})`;
+      autoSaveState();
+    }
+
+    function adjustElementLayer(delta) {
+      if (!currentSelectedEl) return;
+      saveUndoSnapshot();
+      const currentZ = parseInt(window.getComputedStyle(currentSelectedEl).zIndex) || 10;
+      const newZ = Math.max(1, Math.min(40, currentZ + delta));
+      currentSelectedEl.style.zIndex = newZ;
+      document.getElementById('targetLabel').innerText = `${currentSelectedEl.getAttribute('data-name')} (Z:${newZ})`;
+      autoSaveState();
+    }
+
+    /* ОНОВЛЕНЕ КЕРУВАННЯ ЦИФРОЮ / РАНГОМ */
+    let currentRankMode = 'outline';
+
+    function setRankText(val) {
+      saveUndoSnapshot();
+      const rb = document.getElementById('rankBadge');
+      rb.innerText = val.trim();
+      rb.style.display = val.trim() ? 'flex' : 'none';
+      autoSaveState();
+    }
+
+    function setRankCustomColor(hex) {
+      saveUndoSnapshot();
+      const rb = document.getElementById('rankBadge');
+      if (currentRankMode === 'filled') {
+        rb.style.background = hex;
+        rb.style.borderColor = hex;
+        rb.style.color = '#000000';
+      } else {
+        rb.style.background = 'rgba(15, 16, 20, 0.7)';
+        rb.style.borderColor = hex;
+        rb.style.color = hex;
+      }
+      document.getElementById('rankColorPicker').value = hex;
+      autoSaveState();
+    }
+
+    function setRankColorPreset(colorHex) {
+      setRankCustomColor(colorHex);
+    }
+
+    function setRankStyleMode(mode) {
+      saveUndoSnapshot();
+      currentRankMode = mode;
+      const rb = document.getElementById('rankBadge');
+      const curColor = document.getElementById('rankColorPicker').value || '#ffffff';
+      
+      if (mode === 'gold') {
+        rb.style.background = 'linear-gradient(135deg, #ffd700, #b8860b)';
+        rb.style.borderColor = '#ffd700';
+        rb.style.color = '#000000';
+      } else if (mode === 'filled') {
+        rb.style.background = curColor;
+        rb.style.borderColor = curColor;
+        rb.style.color = '#000000';
+      } else {
+        rb.style.background = 'rgba(15, 16, 20, 0.7)';
+        rb.style.borderColor = curColor;
+        rb.style.color = curColor;
+      }
+      autoSaveState();
+    }
+
+    /* СВІТІННЯ ТА ТІНЬ ТЕКСТУ */
+    function updateTextGlow() {
+      const color = document.getElementById('glowColorPicker').value;
+      const blur = document.getElementById('glowBlurSlider').value;
+      const fn = document.getElementById('firstNameTxt');
+      const ln = document.getElementById('lastNameTxt');
+
+      if (parseInt(blur) === 0) {
+        fn.style.textShadow = 'none';
+        ln.style.textShadow = 'none';
+      } else {
+        const shadow = `0 0 ${blur}px ${color}, 0 0 ${Math.round(blur * 1.8)}px ${color}88`;
+        fn.style.textShadow = shadow;
+        ln.style.textShadow = shadow;
+      }
+      autoSaveState();
+    }
+
+    let studioStrobeActive = false;
+    function toggleStudioStrobe() {
+      saveUndoSnapshot();
+      studioStrobeActive = !studioStrobeActive;
+      document.getElementById('studioStrobeLayer').style.display = studioStrobeActive ? 'block' : 'none';
+      document.getElementById('strobeBtn').classList.toggle('btn-active', studioStrobeActive);
+      autoSaveState();
+    }
+
+    /* TALE OF THE TAPE */
+    let taleActive = false;
+    function toggleTaleOfTape() {
+      saveUndoSnapshot();
+      taleActive = !taleActive;
+      const t = document.getElementById('hudTaleOfTape');
+      t.style.display = taleActive ? 'flex' : 'none';
+      document.getElementById('taleBtn').classList.toggle('btn-active', taleActive);
+      if (taleActive) selectItem(t);
+      autoSaveState();
+    }
+
+    let spotlightActive = false;
+    function toggleSpotlight() {
+      saveUndoSnapshot();
+      spotlightActive = !spotlightActive;
+      const el = document.getElementById('spotlightLayer');
+      el.style.display = spotlightActive ? 'block' : 'none';
+      document.getElementById('spotlightBtn').classList.toggle('btn-active', spotlightActive);
+      autoSaveState();
+    }
+
+    let noirActive = false;
+    function toggleFighterNoir() {
+      saveUndoSnapshot();
+      noirActive = !noirActive;
+      const img = document.getElementById('fighterImg');
+      img.classList.toggle('noir-active', noirActive);
+      document.getElementById('noirBtn').classList.toggle('btn-active', noirActive);
+      autoSaveState();
+    }
+
+    function setRoundPreset(val) {
+      saveUndoSnapshot();
+      const b = document.getElementById('badgeRounds');
+      b.innerText = val;
+      document.getElementById('roundPresetSelect').value = val;
+      autoSaveState();
+    }
+
+    function changeTextFinish(finishClass) {
+      saveUndoSnapshot();
+      const fn = document.getElementById('firstNameTxt');
+      const ln = document.getElementById('lastNameTxt');
+      fn.classList.remove('finish-gold-chrome', 'finish-silver-steel', 'finish-outline');
+      ln.classList.remove('finish-gold-chrome', 'finish-silver-steel', 'finish-outline');
+      if (finishClass !== 'finish-solid') {
+        fn.classList.add(finishClass);
+        ln.classList.add(finishClass);
+      }
+      document.getElementById('textFinishSelect').value = finishClass;
+      autoSaveState();
+    }
+
+    function setCustomNameColor(hex) {
+      saveUndoSnapshot();
+      document.getElementById('firstNameTxt').style.color = hex;
+      document.getElementById('lastNameTxt').style.color = hex;
+      autoSaveState();
+    }
+
+    function autoFitTypography() {
+      const ln = document.getElementById('lastNameTxt');
+      const fn = document.getElementById('firstNameTxt');
+      const text = ln.innerText.trim();
+      const len = text.length;
+
+      if (len <= 5) {
+        ln.style.fontSize = '195px'; ln.style.letterSpacing = '2px';
+      } else if (len <= 7) {
+        ln.style.fontSize = '175px'; ln.style.letterSpacing = '1px';
+      } else if (len === 8) {
+        ln.style.fontSize = '148px'; ln.style.letterSpacing = '0px';
+      } else {
+        ln.style.fontSize = Math.round(148 * (8 / len)) + 'px'; ln.style.letterSpacing = '0px';
+      }
+
+      const fnLen = fn.innerText.trim().length;
+      fn.style.fontSize = (fnLen > 7) ? Math.round(150 * (7 / fnLen)) + 'px' : '150px';
+      autoSaveState();
+    }
+
+    function snapCurrentToCenter() {
+      if (!currentSelectedEl) return;
+      saveUndoSnapshot();
+      const boardWidth = document.getElementById('board').offsetWidth;
+      const elWidth = currentSelectedEl.offsetWidth;
+      currentSelectedEl.style.left = Math.round((boardWidth - elWidth) / 2) + 'px';
+      autoSaveState();
+    }
+
+    function changeNickStyle(styleClass) {
+      saveUndoSnapshot();
+      const nick = document.getElementById('nickElem');
+      nick.className = 'drag-element nickname-tag ' + styleClass;
+      document.getElementById('nickStyleSelect').value = styleClass;
+      autoSaveState();
+    }
+
+    function toggleBadge(badgeId) {
+      saveUndoSnapshot();
+      const el = document.getElementById(badgeId);
+      const isVisible = el.style.display === 'block' || el.style.display === 'flex';
+      el.style.display = isVisible ? 'none' : 'block';
+      const btn = document.getElementById(badgeId + 'Btn');
+      if (btn) btn.classList.toggle('btn-active', !isVisible);
+      if (!isVisible) selectItem(el);
+      autoSaveState();
+    }
+
+    function changeTexture(textureClass) {
+      saveUndoSnapshot();
+      const layer = document.getElementById('textureLayer');
+      layer.className = 'texture-overlay';
+      if (textureClass !== 'none') {
+        layer.classList.add(textureClass);
+        layer.style.opacity = document.getElementById('textureOpacity').value;
+      } else {
+        layer.style.opacity = '0';
+      }
+      autoSaveState();
+    }
+
+    function updateTextureOpacity(val) {
+      const layer = document.getElementById('textureLayer');
+      if (document.getElementById('textureSelect').value !== 'none') {
+        layer.style.opacity = val;
+      }
+      autoSaveState();
+    }
+
+    /* ВИБІР БІЙЦЯ */
+    function selectFighterFromGallery(id) {
+      const f = fightersDB.find(item => item.id === id);
+      if (!f) return;
+      saveUndoSnapshot();
+      currentFighterObj = f;
+
+      document.getElementById('placeholder').style.display = 'none';
+      document.getElementById('typeGroup').style.display = 'flex';
+      document.getElementById('hudStats').style.display = 'flex';
+      document.getElementById('fighterFigure').style.display = 'block';
+
+      document.getElementById('firstNameTxt').innerText = f.fn;
+      document.getElementById('lastNameTxt').innerText = f.ln;
+      autoFitTypography();
+
+      const nick = document.getElementById('nickElem');
+      if (f.nick) { 
+        nick.innerText = f.nick; 
+        nick.style.display = 'block'; 
+        nick.style.top = '370px';
+        nick.style.left = '55px';
+      } else { 
+        nick.style.display = 'none'; 
+      }
+
+      // Цифра / ранг
+      const rb = document.getElementById('rankBadge');
+      if (f.rank) {
+        rb.innerText = f.rank;
+        rb.style.display = 'flex';
+        document.getElementById('rankInput').value = f.rank;
+        if (f.rank === 'C' || f.rank === 'IC') {
+          setRankStyleMode('gold');
+        } else {
+          setRankColorPreset('#ffffff');
+          setRankStyleMode('outline');
+        }
+      } else {
+        rb.style.display = 'none';
+        document.getElementById('rankInput').value = '';
+      }
+
+      document.getElementById('divisionTxt').innerText = f.div;
+      document.getElementById('flagContainer').innerHTML = f.flag || '';
+      document.getElementById('eventBar').innerText = f.event || 'UFC MAIN EVENT';
+      document.getElementById('eventBar').style.display = 'block';
+      document.getElementById('eventBarBtn').classList.add('btn-active');
+
+      const bTourn = document.getElementById('badgeTourn');
+      bTourn.innerText = f.tournBadge || 'UFC';
+      bTourn.style.display = 'block';
+      document.getElementById('badgeTournBtn').classList.add('btn-active');
+
+      document.getElementById('badgeRounds').innerText = f.roundsBadge || '5 ROUNDS TITLE BOUT';
+      document.getElementById('roundPresetSelect').value = f.roundsBadge || '5 ROUNDS TITLE BOUT';
+
+      document.getElementById('tapeAge').innerText = f.age || '30';
+      document.getElementById('tapeHeight').innerText = f.height || "5'10\"";
+      document.getElementById('tapeReach').innerText = f.reach || '72"';
+      document.getElementById('tapeStance').innerText = f.stance || 'ORTHODOX';
+
+      updateFighterStatsDisplay();
+      changeTheme(f.theme);
+      changeNickStyle(f.nickStyle || 'nick-style-gold-box');
+      changeTextFinish(f.finish || 'finish-solid');
+
+      smartLoadFighter(f);
+      autoSaveState();
+    }
+
+    function smartLoadFighter(fighterObj) {
+      let searchList = [
+        `images/${fighterObj.file}.png`,
+        `images/${fighterObj.file}.jpg`,
+        `images/${fighterObj.file}.jpeg`,
+        `images/${fighterObj.file}.webp`,
+        `${fighterObj.file}.png`,
+        `${fighterObj.file}.jpg`
+      ];
+      if (fighterObj.fallbacks) {
+        fighterObj.fallbacks.forEach(fb => {
+          searchList.push(`images/${fb}`);
+          searchList.push(fb);
+        });
+      }
+      tryLoadSequence(searchList, 0);
+    }
+
+    function tryLoadSequence(list, index) {
+      if (index >= list.length) return;
+      const test = new Image();
+      test.onload = () => showFighterImage(list[index]);
+      test.onerror = () => tryLoadSequence(list, index + 1);
+      test.src = list[index];
+    }
+
+    function showFighterImage(src) {
+      const img = document.getElementById('fighterImg');
+      const figure = document.getElementById('fighterFigure');
+      const aura = document.getElementById('fighterAura');
+      img.src = src;
+      img.style.display = 'block';
+      figure.style.display = 'block';
+      aura.style.display = auraEnabled ? 'block' : 'none';
+      selectItem(figure);
+      autoSaveState();
+    }
+
+    function filterGallery(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active-tab'));
+      btn.classList.add('active-tab');
+      buildGallery();
+    }
+
+    function buildGallery() {
+      const container = document.getElementById('cardsGallery');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const filtered = activeCategory === 'all' ? fightersDB : fightersDB.filter(f => f.category === activeCategory);
+
+      filtered.forEach(f => {
+        const card = document.createElement('div');
+        card.className = 'fighter-card';
+        card.onclick = () => selectFighterFromGallery(f.id);
+
+        let previewSrc = `images/${f.file}.png`;
+        let fallbackSrc = f.fallbacks ? `images/${f.fallbacks[0]}` : `images/${f.file}.jpg`;
+
+        card.innerHTML = `
+          <div class="card-thumb-wrap">
+            <img class="card-thumb" src="${previewSrc}" onerror="this.src='${fallbackSrc}'; this.onerror=()=>this.style.opacity='0.25'" alt="${f.name}">
+          </div>
+          <div class="card-title">${f.name}</div>
+          <div class="card-tag">${f.rank === 'C' ? '🏆 Чемпіон' : (f.rank === 'BMF' ? '⚔️ BMF' : (f.rank ? '#' + f.rank : 'TOP'))}</div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function setRecordMode(isCurrent) {
+      saveUndoSnapshot();
+      isCurrentRecordMode = isCurrent;
+      document.getElementById('recEventBtn').className = 'btn ' + (!isCurrent ? 'btn-active' : 'btn-secondary');
+      document.getElementById('recCurrentBtn').className = 'btn ' + (isCurrent ? 'btn-active' : 'btn-secondary');
+      updateFighterStatsDisplay();
+      autoSaveState();
+    }
+
+    function updateFighterStatsDisplay() {
+      if (!currentFighterObj) return;
+      const rec = isCurrentRecordMode ? (currentFighterObj.recCurrent || currentFighterObj.rec) : (currentFighterObj.recEvent || currentFighterObj.rec);
+      const sub = isCurrentRecordMode ? (currentFighterObj.subCurrent || currentFighterObj.sub) : (currentFighterObj.subEvent || currentFighterObj.sub);
+      document.getElementById('recordTxt').innerText = rec;
+      document.getElementById('subStatsTxt').innerText = sub || '';
+    }
+
+    function handleSearch(val) {
+      const box = document.getElementById('suggestionsBox');
+      const q = val.trim().toLowerCase();
+      if (!q) { box.style.display = 'none'; return; }
+      const matches = fightersDB.filter(f => f.name.toLowerCase().includes(q) || f.div.toLowerCase().includes(q));
+      if (matches.length === 0) { box.style.display = 'none'; return; }
+      box.innerHTML = matches.map(f => `
+        <div class="suggestion-item" onclick="selectFighterFromGallery('${f.id}'); document.getElementById('suggestionsBox').style.display='none';">
+          <div class="suggestion-name">${f.name}</div>
+          <div class="suggestion-meta">${f.div} • ${f.rank}</div>
+        </div>
+      `).join('');
+      box.style.display = 'block';
+    }
+
+    function changeTheme(themeClass) {
+      saveUndoSnapshot();
+      const board = document.getElementById('board');
+      board.style.background = '';
+      board.className = 'poster-board ' + themeClass;
+      document.getElementById('themeSelect').value = themeClass;
+      const aura = document.getElementById('fighterAura');
+      if (themeClass === 'theme-gold-white') {
+        aura.style.background = 'radial-gradient(circle, rgba(212, 175, 55, 0.45) 0%, transparent 70%)';
+      } else if (themeClass === 'theme-crimson') {
+        aura.style.background = 'radial-gradient(circle, rgba(225, 29, 72, 0.45) 0%, transparent 70%)';
+      } else if (themeClass === 'theme-split-corner') {
+        aura.style.background = 'radial-gradient(circle, rgba(225, 29, 72, 0.4) 0%, transparent 70%)';
+      } else {
+        aura.style.background = 'radial-gradient(circle, rgba(56, 189, 248, 0.40) 0%, transparent 70%)';
+      }
+      autoSaveState();
+    }
+
+    let eventBarActive = false;
+    function toggleEventBar() {
+      saveUndoSnapshot();
+      eventBarActive = !eventBarActive;
+      const bar = document.getElementById('eventBar');
+      bar.style.display = eventBarActive ? 'block' : 'none';
+      document.getElementById('eventBarBtn').classList.toggle('btn-active', eventBarActive);
+      if (eventBarActive) selectItem(bar);
+      autoSaveState();
+    }
+
+    let auraEnabled = true;
+    function toggleAura() {
+      saveUndoSnapshot();
+      auraEnabled = !auraEnabled;
+      document.getElementById('fighterAura').style.display = auraEnabled ? 'block' : 'none';
+      document.getElementById('auraBtn').classList.toggle('btn-active', auraEnabled);
+    }
+
+    /* РЕЖИМ "СТВОРИТИ СЕБЕ" */
+    function openCustomFighterModal() { document.getElementById('customFighterModal').style.display = 'flex'; }
+    function closeCustomFighterModal() { document.getElementById('customFighterModal').style.display = 'none'; }
+
+    function submitCustomFighter() {
+      saveUndoSnapshot();
+      const fn = document.getElementById('custFn').value.trim() || 'ІЛЛЯ';
+      const ln = document.getElementById('custLn').value.trim() || 'РЕП';
+      const nick = document.getElementById('custNick').value.trim();
+      const div = document.getElementById('custDiv').value.trim() || 'LIGHTWEIGHT';
+      const rec = document.getElementById('custRec').value.trim() || '0 - 0 - 0';
+      const flagKey = document.getElementById('custFlag').value;
+
+      closeCustomFighterModal();
+      openStudioView();
+
+      document.getElementById('placeholder').style.display = 'none';
+      document.getElementById('typeGroup').style.display = 'flex';
+      document.getElementById('hudStats').style.display = 'flex';
+      document.getElementById('fighterFigure').style.display = 'block';
+
+      // Очищення чужих титулів
+      document.getElementById('rankBadge').style.display = 'none';
+      document.getElementById('rankInput').value = '';
+      document.getElementById('badgeUfc').style.display = 'none';
+      document.getElementById('badgeUfcBtn').classList.remove('btn-active');
+
+      const bTourn = document.getElementById('badgeTourn');
+      bTourn.style.display = 'none';
+      bTourn.innerText = '';
+      document.getElementById('badgeTournBtn').classList.remove('btn-active');
+
+      const bRounds = document.getElementById('badgeRounds');
+      bRounds.style.display = 'none';
+      bRounds.innerText = '3 ROUNDS BOUT';
+      document.getElementById('badgeRoundsBtn').classList.remove('btn-active');
+      document.getElementById('roundPresetSelect').value = '3 ROUNDS BOUT';
+
+      document.getElementById('hudTaleOfTape').style.display = 'none';
+      document.getElementById('taleBtn').classList.remove('btn-active');
+      taleActive = false;
+
+      document.getElementById('eventBar').innerText = 'OFFICIAL FIGHTER • UFC DEBUT';
+      document.getElementById('eventBar').style.display = 'block';
+      document.getElementById('eventBarBtn').classList.add('btn-active');
+      eventBarActive = true;
+
+      document.getElementById('firstNameTxt').innerText = fn.toUpperCase();
+      document.getElementById('lastNameTxt').innerText = ln.toUpperCase();
+
+      const nEl = document.getElementById('nickElem');
+      if (nick) { 
+        nEl.innerText = `"${nick.toUpperCase()}"`; 
+        nEl.style.display = 'block'; 
+        nEl.style.top = '360px';
+        nEl.style.left = '55px';
+      } else { 
+        nEl.style.display = 'none'; 
+      }
+
+      document.getElementById('divisionTxt').innerText = div.toUpperCase();
+      document.getElementById('recordTxt').innerText = rec;
+      document.getElementById('subStatsTxt').innerText = 'OFFICIAL CONTENDER';
+      document.getElementById('flagContainer').innerHTML = flags[flagKey] || '';
+
+      changeTheme('theme-crimson');
+      changeNickStyle('nick-style-gold-box');
+      changeTextFinish('finish-gold-chrome');
+
+      autoFitTypography();
+      autoSaveState();
+    }
+
+    /* ШАБЛОНИ ТА ВІТРИНА */
+    function promptFighterForTemplate(tplId) {
+      pendingTemplateId = tplId;
+      const modal = document.getElementById('templateFighterModal');
+      const container = document.getElementById('modalFightersContainer');
+      container.innerHTML = '';
+
+      fightersDB.forEach(f => {
+        const item = document.createElement('div');
+        item.className = 'fighter-card';
+        item.onclick = () => {
+          closeTemplateFighterModal();
+          openStudioWithTemplateAndFighter(pendingTemplateId, f.id);
+        };
+        let previewSrc = `images/${f.file}.png`;
+        let fallbackSrc = f.fallbacks ? `images/${f.fallbacks[0]}` : `images/${f.file}.jpg`;
+        item.innerHTML = `
+          <div class="card-thumb-wrap">
+            <img class="card-thumb" src="${previewSrc}" onerror="this.src='${fallbackSrc}'; this.onerror=()=>this.style.opacity='0.25'" alt="${f.name}">
+          </div>
+          <div class="card-title">${f.name}</div>
+        `;
+        container.appendChild(item);
+      });
+
+      modal.style.display = 'flex';
+    }
+
+    function closeTemplateFighterModal() {
+      document.getElementById('templateFighterModal').style.display = 'none';
+    }
+
+    function openStudioWithTemplateAndFighter(tpl, fighterId) {
+      openStudioView();
+      selectFighterFromGallery(fighterId);
+
+      if (tpl === 'gold_ppv') {
+        changeTheme('theme-gold-white');
+        changeTextFinish('finish-gold-chrome');
+        changeNickStyle('nick-style-gold-box');
+        setRoundPreset('5 ROUNDS TITLE BOUT');
+      } else if (tpl === 'fight_night') {
+        changeTheme('theme-crimson');
+        changeTextFinish('finish-solid');
+        changeNickStyle('nick-style-line');
+        setRoundPreset('3 ROUNDS BOUT');
+      } else if (tpl === 'bmf_steel') {
+        changeTheme('theme-dark');
+        changeTextFinish('finish-silver-steel');
+        changeNickStyle('nick-style-dark-hud');
+        setRoundPreset('5 ROUNDS BMF BOUT');
+      }
+    }
+
+    function openStudioWithTemplate(tpl) {
+      openStudioView();
+      if (tpl === 'blank') {
+        document.getElementById('placeholder').style.display = 'flex';
+      }
+    }
+
+    function buildShowcaseCards() {
+      const container = document.getElementById('showcaseContainer');
+      if (!container) return;
+      container.innerHTML = '';
+
+      fightersDB.forEach(f => {
+        const card = document.createElement('div');
+        card.className = 'showcase-card';
+
+        let bgGradient = 'radial-gradient(circle at 50% 35%, #222633 0%, #0a0b0e 80%)';
+        if (f.theme === 'theme-gold-white') bgGradient = 'radial-gradient(circle at 50% 38%, #ffffff 0%, #d4d4db 90%)';
+        if (f.theme === 'theme-crimson') bgGradient = 'radial-gradient(circle at 50% 35%, #7f1d1d 0%, #150406 80%)';
+        if (f.theme === 'theme-octagon-blue') bgGradient = 'radial-gradient(circle at 50% 40%, #183354 0%, #05080e 80%)';
+
+        let previewSrc = `images/${f.file}.png`;
+        let fallbackSrc = f.fallbacks ? `images/${f.fallbacks[0]}` : `images/${f.file}.jpg`;
+
+        card.innerHTML = `
+          <div class="showcase-preview">
+            <div class="showcase-preview-bg" style="background: ${bgGradient};"></div>
+            <div class="showcase-title-txt" style="color: ${f.theme==='theme-gold-white' ? '#111' : '#fff'};">${f.ln}</div>
+            <img class="showcase-img" src="${previewSrc}" onerror="this.src='${fallbackSrc}'; this.onerror=()=>this.style.opacity='0.3'" alt="${f.name}">
+          </div>
+          <div class="showcase-details">
+            <div>
+              <div class="showcase-name">${f.name}</div>
+              <div class="showcase-event">${f.event.split('•')[0]}</div>
+            </div>
+            <span class="template-badge ${f.theme==='theme-gold-white' ? 'tpl-gold' : 'tpl-fn'}">${f.rank || 'PRO'}</span>
+          </div>
+          <div class="showcase-actions">
+            <button class="btn btn-secondary" onclick="openStudioView(); selectFighterFromGallery('${f.id}');">🎨 В Студію</button>
+            <button class="btn btn-green" onclick="quickDownloadFighterPoster('${f.id}')">⚡ Завантажити PNG</button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function quickDownloadFighterPoster(fighterId) {
+      openStudioView();
+      selectFighterFromGallery(fighterId);
+      setTimeout(() => { downloadPNG(); }, 400);
+    }
+
+    /* УПРАВЛІННЯ ТА DRAG & DROP БЕЗ РИВКІВ */
+    let currentSelectedEl = null;
+    let activeEl = null;
+    let dragStartX = 0, dragStartY = 0;
+    let initialLeft = 0, initialTop = 0;
+    let hasMoved = false;
+
+    function selectItem(el) {
+      if (currentSelectedEl) currentSelectedEl.classList.remove('selected-element');
+      currentSelectedEl = el;
+      currentSelectedEl.classList.add('selected-element');
+      
+      const currentZ = currentSelectedEl.style.zIndex || window.getComputedStyle(currentSelectedEl).zIndex;
+      document.getElementById('targetLabel').innerText = `${el.getAttribute('data-name')} (Z:${currentZ})`;
+      
+      const curScale = elementScales.get(el) || 1.0;
+      document.getElementById('selectedScale').value = curScale;
+
+      const curRot = elementRotations.get(el) || 0;
+      document.getElementById('selectedRotation').value = curRot;
+      document.getElementById('rotValLabel').innerText = `${curRot}°`;
+
+      if (el.id === 'rankBadge') {
+        document.getElementById('rankInput').value = el.innerText.trim();
+      }
+    }
+
+    function deselectAll(e) {
+      if (e.target.id === 'board' && currentSelectedEl) {
+        currentSelectedEl.classList.remove('selected-element');
+        currentSelectedEl = null;
+        document.getElementById('targetLabel').innerText = 'Не вибрано';
+      }
+    }
+
+    function deleteSelectedElement() {
+      if (!currentSelectedEl) return;
+      saveUndoSnapshot();
+      currentSelectedEl.style.display = 'none';
+      currentSelectedEl.classList.remove('selected-element');
+      currentSelectedEl = null;
+      document.getElementById('targetLabel').innerText = 'Не вибрано';
+      autoSaveState();
+    }
+
+    function restoreAllElements() {
+      saveUndoSnapshot();
+      
+      document.getElementById('typeGroup').style.display = 'flex';
+      document.getElementById('hudStats').style.display = 'flex';
+      
+      const fImg = document.getElementById('fighterImg');
+      if (fImg.src && fImg.style.display !== 'none') {
+        document.getElementById('fighterFigure').style.display = 'block';
+      }
+
+      document.getElementById('hudTaleOfTape').style.display = taleActive ? 'flex' : 'none';
+      document.getElementById('eventBar').style.display = eventBarActive ? 'block' : 'none';
+      document.getElementById('rankBadge').style.display = (currentFighterObj && currentFighterObj.rank) ? 'flex' : 'none';
+      
+      autoSaveState();
+    }
+
+    function startDrag(e, el) {
+      if (e.target.isContentEditable && document.activeElement === e.target) return;
+      selectItem(el);
+      activeEl = el;
+      hasMoved = false;
+
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+
+      dragStartX = clientX;
+      dragStartY = clientY;
+
+      initialLeft = parseFloat(el.style.left) || el.offsetLeft;
+      initialTop = parseFloat(el.style.top) || el.offsetTop;
+
+      window.addEventListener('mousemove', onDragMove);
+      window.addEventListener('mouseup', onDragEnd);
+      window.addEventListener('touchmove', onDragMove, { passive: false });
+      window.addEventListener('touchend', onDragEnd);
+
+      if (e.cancelable && e.type !== 'touchstart') e.preventDefault();
+    }
+
+    function onDragMove(e) {
+      if (!activeEl) return;
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+
+      const board = document.getElementById('board');
+      const zoom = board.getBoundingClientRect().width / board.offsetWidth;
+
+      const deltaX = (clientX - dragStartX) / zoom;
+      const deltaY = (clientY - dragStartY) / zoom;
+
+      if (Math.abs(deltaX) > 2 || Math.abs(deltaY) > 2) {
+        hasMoved = true;
+      }
+
+      activeEl.style.left = (initialLeft + deltaX) + 'px';
+      activeEl.style.top = (initialTop + deltaY) + 'px';
+      activeEl.style.right = 'auto';
+      activeEl.style.bottom = 'auto';
+
+      if (e.cancelable && e.touches) e.preventDefault();
+    }
+
+    function onDragEnd() {
+      if (activeEl && hasMoved) {
+        saveUndoSnapshot();
+        autoSaveState();
+      }
+      activeEl = null;
+      window.removeEventListener('mousemove', onDragMove);
+      window.removeEventListener('mouseup', onDragEnd);
+      window.removeEventListener('touchmove', onDragMove);
+      window.removeEventListener('touchend', onDragEnd);
+    }
+
+    document.querySelectorAll('.drag-element').forEach(el => {
+      el.addEventListener('mousedown', (e) => startDrag(e, el));
+      el.addEventListener('touchstart', (e) => startDrag(e, el), { passive: true });
+    });
+
+    function downloadPNG() {
+      const board = document.getElementById('board');
+      if (currentSelectedEl) currentSelectedEl.classList.remove('selected-element');
+      html2canvas(board, { scale: 2.5, useCORS: true, backgroundColor: null }).then(canvas => {
+        const link = document.createElement('a');
+        link.download = `UFC_POSTER_${Date.now()}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      });
+    }
+
+    function safePrintPoster() {
+      if (currentSelectedEl) currentSelectedEl.classList.remove('selected-element');
+      window.print();
+    }
+
+    /* ЗБЕРЕЖЕННЯ ПОЗИЦІЙ ЕЛЕМЕНТІВ */
+    function getAllElementPositions() {
+      const positions = {};
+      document.querySelectorAll('.drag-element').forEach(el => {
+        positions[el.id] = {
+          left: el.style.left || '',
+          top: el.style.top || '',
+          zIndex: el.style.zIndex || '',
+          scale: elementScales.get(el) || 1.0,
+          rotation: elementRotations.get(el) || 0
+        };
+      });
+      return positions;
+    }
+
+    function applyElementPositions(positions) {
+      if (!positions) return;
+      Object.keys(positions).forEach(id => {
+        const el = document.getElementById(id);
+        if (el && positions[id]) {
+          if (positions[id].left) {
+            el.style.left = positions[id].left;
+            el.style.right = 'auto';
+          }
+          if (positions[id].top) {
+            el.style.top = positions[id].top;
+            el.style.bottom = 'auto';
+          }
+          if (positions[id].zIndex) el.style.zIndex = positions[id].zIndex;
+          if (positions[id].scale) elementScales.set(el, positions[id].scale);
+          if (positions[id].rotation !== undefined) elementRotations.set(el, positions[id].rotation);
+          applyElementTransform(el);
+        }
+      });
+    }
+
+    function getCurrentStateJSON() {
+      const rb = document.getElementById('rankBadge');
+      return JSON.stringify({
+        fn: document.getElementById('firstNameTxt').innerText,
+        ln: document.getElementById('lastNameTxt').innerText,
+        nick: document.getElementById('nickElem').innerText,
+        div: document.getElementById('divisionTxt').innerText,
+        rec: document.getElementById('recordTxt').innerText,
+        sub: document.getElementById('subStatsTxt').innerText,
+        event: document.getElementById('eventBar').innerText,
+        rank: rb.innerText,
+        rankColor: rb.style.color,
+        rankBorder: rb.style.borderColor,
+        rankBg: rb.style.background,
+        theme: document.getElementById('themeSelect').value,
+        finish: document.getElementById('textFinishSelect').value,
+        nickStyle: document.getElementById('nickStyleSelect').value,
+        nameColor: document.getElementById('nameColorPicker').value,
+        format: document.getElementById('aspectRatioSelect').value,
+        imgSrc: document.getElementById('fighterImg').src,
+        hasImg: document.getElementById('fighterImg').style.display !== 'none',
+        spotlight: spotlightActive,
+        tale: taleActive,
+        noir: noirActive,
+        strobe: studioStrobeActive,
+        isCurrentRec: isCurrentRecordMode,
+        positions: getAllElementPositions()
+      });
+    }
+
+    function autoSaveState() {
+      localStorage.setItem('ufc_studio_last_project', getCurrentStateJSON());
+    }
+
+    function applyStateFromJSON(jsonString) {
+      try {
+        const d = JSON.parse(jsonString);
+        document.getElementById('placeholder').style.display = 'none';
+        document.getElementById('typeGroup').style.display = 'flex';
+        document.getElementById('hudStats').style.display = 'flex';
+
+        document.getElementById('firstNameTxt').innerText = d.fn;
+        document.getElementById('lastNameTxt').innerText = d.ln;
+        document.getElementById('nickElem').innerText = d.nick;
+        document.getElementById('divisionTxt').innerText = d.div;
+        document.getElementById('recordTxt').innerText = d.rec;
+        document.getElementById('subStatsTxt').innerText = d.sub || '';
+        document.getElementById('eventBar').innerText = d.event || '';
+        
+        const rb = document.getElementById('rankBadge');
+        if (d.rank) {
+          rb.innerText = d.rank;
+          rb.style.display = 'flex';
+          if (d.rankColor) rb.style.color = d.rankColor;
+          if (d.rankBorder) rb.style.borderColor = d.rankBorder;
+          if (d.rankBg) rb.style.background = d.rankBg;
+          document.getElementById('rankInput').value = d.rank;
+        } else {
+          rb.style.display = 'none';
+        }
+
+        if (d.theme) changeTheme(d.theme);
+        if (d.finish) changeTextFinish(d.finish);
+        if (d.nickStyle) changeNickStyle(d.nickStyle);
+        if (d.nameColor) setCustomNameColor(d.nameColor);
+        if (d.format) { changeAspectRatio(d.format); document.getElementById('aspectRatioSelect').value = d.format; }
+        if (d.hasImg && d.imgSrc) showFighterImage(d.imgSrc);
+        
+        spotlightActive = !!d.spotlight;
+        document.getElementById('spotlightLayer').style.display = spotlightActive ? 'block' : 'none';
+        document.getElementById('spotlightBtn').classList.toggle('btn-active', spotlightActive);
+
+        taleActive = !!d.tale;
+        document.getElementById('hudTaleOfTape').style.display = taleActive ? 'flex' : 'none';
+        document.getElementById('taleBtn').classList.toggle('btn-active', taleActive);
+
+        noirActive = !!d.noir;
+        document.getElementById('fighterImg').classList.toggle('noir-active', noirActive);
+        document.getElementById('noirBtn').classList.toggle('btn-active', noirActive);
+
+        studioStrobeActive = !!d.strobe;
+        document.getElementById('studioStrobeLayer').style.display = studioStrobeActive ? 'block' : 'none';
+        document.getElementById('strobeBtn').classList.toggle('btn-active', studioStrobeActive);
+
+        if (d.isCurrentRec !== undefined) {
+          setRecordMode(d.isCurrentRec);
+        }
+
+        if (d.positions) {
+          applyElementPositions(d.positions);
+        }
+
+        autoFitTypography();
+      } catch(e) {}
+    }
+
+    function resumeSavedProject() {
+      const saved = localStorage.getItem('ufc_studio_last_project');
+      if (!saved) {
+        alert('Поки немає збереженого проєкту. Оберіть стиль або бійця!');
+        return;
+      }
+      openStudioView();
+      applyStateFromJSON(saved);
+    }
+
+    function exportProjectJSON() {
+      const state = localStorage.getItem('ufc_studio_last_project') || '{}';
+      const blob = new Blob([state], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.download = `UFC_poster_${Date.now()}.json`;
+      a.href = URL.createObjectURL(blob);
+      a.click();
+    }
+
+    function importProjectJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        localStorage.setItem('ufc_studio_last_project', evt.target.result);
+        resumeSavedProject();
+      };
+      reader.readAsText(file);
+    }
+
+    function openFighterPicker() { document.getElementById('fighterInput').click(); }
+    function loadFighter(e) {
+      if (e.target.files && e.target.files[0]) {
+        saveUndoSnapshot();
+        const reader = new FileReader();
+        reader.onload = (evt) => showFighterImage(evt.target.result);
+        reader.readAsDataURL(e.target.files[0]);
+      }
+    }
+
+    // Ініціалізація
+    buildGallery();
+    buildShowcaseCards();
+    saveUndoSnapshot();
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.search-wrapper')) {
+        const box = document.getElementById('suggestionsBox');
+        if (box) box.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
